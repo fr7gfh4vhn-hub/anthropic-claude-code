@@ -1,0 +1,9 @@
+# Python >= 3.10. Plus ffmpeg (with libass) installed on the system - see README.
+anthropic>=2.14        # Claude API (structured outputs, server-side fallback)
+yt-dlp>=2025.1.1       # download from YouTube & co. (update often: pip install -U yt-dlp)
+faster-whisper>=1.1    # transcription with word-level timestamps
+mediapipe>=0.10.14     # face detection (pulls in opencv-contrib-python)
+opencv-contrib-python  # frame reading + Haar fallback; same package mediapipe uses (do NOT add opencv-python*)
+numpy
+PyYAML>=6
+pytest>=8              # tests only

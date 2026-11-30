@@ -1,0 +1,7 @@
+output/
+work/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.part.mp4

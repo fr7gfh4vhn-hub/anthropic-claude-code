@@ -1,0 +1,59 @@
+# clipper - configurație. Opțiunile din linia de comandă (--clips, --lang, ...) au prioritate.
+
+output_dir: output          # rezultatele ajung în <output_dir>/<nume_video>/
+work_dir: work              # aici se descarcă videoclipurile
+
+download:
+  max_height: 1080          # rezoluția maximă descărcată cu yt-dlp
+
+transcription:
+  model: small              # tiny | base | small | medium | large-v3 (mai precis = mai lent)
+  device: auto              # auto | cpu | cuda
+  compute_type: auto        # auto | int8 | float16 | float32
+  beam_size: 5
+  vad_filter: true          # sare peste liniște (mai rapid, mai puține halucinații)
+
+selection:
+  model: claude-sonnet-5-5
+  num_clips: 8
+  min_duration: 20          # secunde
+  max_duration: 60          # secunde
+  max_attempts: 3           # reîncercări dacă JSON-ul e invalid sau sunt prea puține clipuri valide
+  effort: high              # low | medium | high (cât de atent analizează modelul)
+  refusal_fallback: true    # dacă modelul refuză, API-ul reia cererea pe un model de rezervă
+  min_gap: 0                # secunde minime între clipuri (0 = se pot atinge, dar nu suprapune)
+
+render:
+  width: 1080
+  height: 1920
+  fps: 30
+  crf: 20                   # calitate: mai mic = mai bun și mai mare (18-23 rezonabil)
+  preset: medium            # x264: ultrafast ... veryslow
+  audio_bitrate: 192k
+  face_tracking:
+    enabled: true
+    sample_fps: 5               # câte cadre pe secundă se analizează pentru față
+    min_confidence: 0.5
+    min_detection_ratio: 0.15   # sub această proporție de cadre cu față -> crop central
+    smoothing_seconds: 0.8      # fereastra de netezire (mai mare = mișcare mai lentă, mai calmă)
+    dead_zone: 0.08             # cât se poate mișca fața (fracție din lățimea cadrului) fără să miște crop-ul
+    max_speed: 0.35             # viteza maximă a crop-ului, fracție din lățimea cadrului pe secundă
+
+subtitles:
+  enabled: true
+  font: DejaVu Sans         # nume de font instalat (trebuie să aibă ș, ț, ă, î, â)
+  fonts_dir: null           # opțional: folder cu fișiere .ttf/.otf pentru libass
+  font_size: 84
+  bold: true
+  uppercase: true
+  primary_color: "#FFFFFF"   # culoarea textului
+  highlight_color: "#FFE000" # cuvântul curent (galben)
+  outline_color: "#000000"
+  outline: 6                # grosimea conturului
+  shadow: 2
+  margin_v: 520             # distanța de la marginea de jos (din 1920); ține textul deasupra UI-ului TikTok
+  min_words: 2
+  max_words: 4
+  max_chars: 22             # numărul maxim de caractere pe ecran
+  pause_split: 0.6          # o pauză mai lungă de atât (s) începe un grup nou de cuvinte
+  pop: true                 # ușor zoom pe cuvântul evidențiat
